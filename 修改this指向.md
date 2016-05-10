@@ -4,9 +4,7 @@
 ```
 bindThis(function(a, b) {
 	return this.test + a + b；
-}, {
-	test: 1
-})(2, 3)；
+}, {test: 1})(2, 3)；
 ```
 ###输出例子
 ```
