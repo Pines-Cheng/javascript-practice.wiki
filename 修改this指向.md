@@ -50,4 +50,33 @@ apply()是函数对象的一个方法，它的作用是改变函数的调用对�
 
 总结：**this指针就是，谁调用我，我就指向谁。**
 ###解决方法
-首先，看到`this的绑定`这几个字，你是不想条件反射的想起了javascript的三剑客？
+首先，看到`this的绑定`这几个字，你是不想条件反射的想起了javascript的三剑客:bind apply call?
+####bind apply call的区别
+call 和 apply 都是为了改变某个函数运行时的 context 即上下文而存在的，换句话说，就是为了改变函数体内部 this 的指向。因为 JavaScript 的函数存在「定义时上下文」和「运行时上下文」以及「上下文是可以改变的」这样的概念。
+- 相同点：
+都可以为函数绑定this。
+- 不同点：
+call和apply基本的区别：参数不同。apply() 接收两个参数，第一个是绑定 this 的值，第二个是一个参数数组。而 call() 呢，它的第一个参数也是绑定给 this 的值，但是后面接受的是不定参数，而不再是一个数组，也就是说你可以像平时给函数传参那样把这些参数一个一个传递。
+bind的区别：创建一个新的函数。具体的可以看看这篇文章[理解 Javascript 的 Function.prototype.bind](http://andyyou.logdown.com/posts/233010-understanding-javascript-functionprototypebind)
+####解决方法一：
+下面的例子是其中一个解决方法，同时也说明了bind()方法是创建了一个新的函数。
+```
+function f(a, b) {
+	return this.test + a + b;
+}
+
+function bindThis(f, obj) {
+	//你实现的部分
+	return f.bind(obj);
+}
+
+//执行函数
+var a = bindThis(f,{test:1});
+console.log(a(2,3));
+console.log(f(2,3));
+```
+输出结果：
+```
+6
+NaN
+```
